@@ -41,11 +41,32 @@ if __name__ == "__main__":
     in_wsis = wsis["included series"]
     if args.dataset == 'TCGA':
         in_wsi_ids = [Path(p).stem[:12] for p in in_wsis]
+        df_wsi = pd.DataFrame({'Subject ID': in_wsi_ids, 'WSI Path': in_wsis})
     elif args.dataset == 'CPTAC':
         in_wsi_ids = [Path(p).stem[:9] for p in in_wsis]
+        df_wsi = pd.DataFrame({'Subject ID': in_wsi_ids, 'WSI Path': in_wsis})
+    elif args.dataset == 'ZJU-THYC':
+        pathology_ids = [Path(p).parent.name for p in in_wsis]
+        pathology_map = (
+            df[['Pathology ID', 'Subject ID']]
+            .dropna()
+            .astype(str)
+            .drop_duplicates()
+            .set_index('Pathology ID')['Subject ID']
+            .to_dict()
+        )
+        subject_ids = []
+        filtered_wsis = []
+        for pathology_id, wsi_path in zip(pathology_ids, in_wsis):
+            subject_id = pathology_map.get(str(pathology_id))
+            if subject_id is None:
+                logger.info(f"Missing Subject ID for pathology {pathology_id}")
+                continue
+            subject_ids.append(subject_id)
+            filtered_wsis.append(wsi_path)
+        df_wsi = pd.DataFrame({'Subject ID': subject_ids, 'WSI Path': filtered_wsis})
     else:
         raise NotImplementedError
-    df_wsi = pd.DataFrame({'Subject ID': in_wsi_ids, 'WSI Path': in_wsis})
 
     if args.pre_diagnosis:
         df_clinical = pd.read_csv(args.clinical_data)

@@ -19,6 +19,7 @@ PANCIA_PROJECT_SITE = {
     "CPTAC-LUAD": 'lung',
     "CPTAC-PDA": 'pancreas',
     "CPTAC-UCEC": 'uterus',
+    "ZJU-THYC": 'thymus',
 }
 
 PANCIA_PROMPT_TEMPLETES = {
@@ -35,6 +36,7 @@ PANCIA_PROMPT_TEMPLETES = {
     'esophagus': 'tumor located within the esophagus, adjacent to the trachea and stomach',
     'colon': 'tumor located within the colon, near the small intestine',
     'pancreas': 'tumor within the pancreas, adjacent to the stomach',
+    'thymus': 'tumor located behind the sternum and in front of the heart, extending toward the lower neck',
 }
 
 CT_SITES = {
@@ -51,6 +53,7 @@ CT_SITES = {
     'esophagus': 'lung',
     'colon': 'colon',
     'pancreas': 'pancreas',
+    'thymus': 'lung',
 }
 
 BIOMED_CLASSES = ['liver', 'lung', 'kidney', 'pancreas', 'heart anatomies', 'brain anatomies', 
